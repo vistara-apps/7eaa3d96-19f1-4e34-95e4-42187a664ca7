@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 10% 12%;
+    --surface: 220 10% 16%;
+    --primary: 210 40% 45%;
+    --accent: 176 60% 40%;
+    --text-primary: 0 0% 95%;
+    --text-secondary: 0 0% 70%;
+    --success: 130 50% 50%;
+    --warning: 30 80% 50%;
+    --danger: 0 60% 50%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-textPrimary;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-textSecondary/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-textSecondary/50;
+  }
+
+  /* Focus styles */
+  .focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-background;
+  }
+
+  /* Loading animation */
+  @keyframes shimmer {
+    0% {
+      background-position: -200px 0;
+    }
+    100% {
+      background-position: calc(200px + 100%) 0;
+    }
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent
+    );
+    background-size: 200px 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* Pulse animation for live indicators */
+  .pulse-dot {
+    @apply relative;
+  }
+
+  .pulse-dot::before {
+    content: '';
+    @apply absolute inset-0 rounded-full bg-current animate-ping;
+  }
+
+  /* Custom number input styles */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+
+  /* Mobile-specific styles */
+  @media (max-width: 640px) {
+    .container {
+      @apply px-4;
+    }
+  }
+
+  /* Safe area handling for mobile devices */
+  @supports (padding: max(0px)) {
+    .safe-area-top {
+      padding-top: max(1rem, env(safe-area-inset-top));
+    }
+
+    .safe-area-bottom {
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+  }
+
+  /* Notification styles */
+  .notification-enter {
+    @apply transform translate-y-2 opacity-0;
+  }
+
+  .notification-enter-active {
+    @apply transform translate-y-0 opacity-100 transition-all duration-300;
+  }
+
+  .notification-exit {
+    @apply transform translate-y-0 opacity-100;
+  }
+
+  .notification-exit-active {
+    @apply transform -translate-y-2 opacity-0 transition-all duration-300;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md font-semibold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply bg-primary hover:bg-primary/90 text-white focus:ring-primary/50;
+  }
+
+  .btn-secondary {
+    @apply bg-surface hover:bg-surface/80 text-textPrimary border border-textSecondary/20 focus:ring-accent/50;
+  }
+
+  .btn-destructive {
+    @apply bg-danger hover:bg-danger/90 text-white focus:ring-danger/50;
+  }
+
+  .card {
+    @apply rounded-lg bg-surface border border-textSecondary/10 shadow-card;
+  }
+
+  .input {
+    @apply flex h-10 w-full rounded-md border border-textSecondary/20 bg-surface px-3 py-2 text-sm text-textPrimary placeholder:text-textSecondary focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .loading-skeleton {
+    @apply bg-textSecondary/10 animate-pulse rounded;
+  }
+
+  .price-positive {
+    @apply text-success;
+  }
+
+  .price-negative {
+    @apply text-danger;
+  }
+
+  .trend-up {
+    @apply text-success;
+  }
+
+  .trend-down {
+    @apply text-danger;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent;
+  }
+
+  .glass {
+    @apply bg-surface/80 backdrop-blur-sm border border-textSecondary/10;
+  }
+}
